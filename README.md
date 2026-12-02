@@ -1,33 +1,35 @@
-# Predicción de ascensos y descensos en LaLiga Hypermotion
+# Predicting promotion and relegation in LaLiga Hypermotion
 
-**Trabajo Fin de Máster** — Pedro Sarmiento
-Máster Universitario en Inteligencia Artificial · Universidad Internacional de La Rioja (UNIR) · 2026
+**Master's Thesis** — Pedro Sarmiento
+MSc in Artificial Intelligence · Universidad Internacional de La Rioja (UNIR) · 2026
+
+**Status: completed.** Thesis submitted in 2026; this repository contains the full, reproducible code.
 
 ---
 
-## Resumen
+## Summary
 
-Comparativa empírica de siete enfoques predictivos para los resultados de LaLiga Hypermotion (Segunda División española), sobre 16 temporadas (2010/11 – 2025/26) y con el log-loss del mercado de apuestas (~1.03) como referencia a batir.
+An empirical comparison of seven predictive approaches for match results in LaLiga Hypermotion (Spain's second division), over 16 seasons (2010/11 – 2025/26), using the betting market's log-loss (~1.03) as the benchmark to beat.
 
-Sobre las predicciones partido a partido se ejecutan después simulaciones de Monte Carlo (100 000 iteraciones por temporada) que estiman, para cada equipo, la probabilidad de ascenso directo, ascenso por playoff, permanencia y descenso.
+The match-by-match predictions then feed Monte Carlo simulations (100,000 iterations per season) that estimate, for each team, the probability of direct promotion, promotion via playoff, staying up and relegation.
 
-Modelos comparados:
+Models compared:
 
-1. Doble Poisson
-2. Regresión logística
+1. Double Poisson
+2. Logistic regression
 3. Random Forest
 4. XGBoost
 5. LightGBM
 6. MLP
 
-## Reproducción
+## Reproducing
 
-### Requisitos
+### Requirements
 
-- Python 3.11 o 3.12 (recomendado vía `pyenv`).
-- ~2 GB de espacio en disco con datos y modelos generados.
+- Python 3.11 or 3.12 (`pyenv` recommended).
+- ~2 GB of disk space for the generated data and models.
 
-### Instalación
+### Installation
 
 ```bash
 git clone https://github.com/Pedro-Sarmiento/Prediccion-de-ascensos-y-descensos-en-LaLiga-Hypermotion.git
@@ -37,41 +39,40 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 
 make install-dev    # core + ML + JupyterLab
-# make install-all  # incluye PyTorch (notebook 08, pesado)
+# make install-all  # includes PyTorch (notebook 08, heavy)
 ```
 
-### Ejecución
+### Running
 
 ```bash
-make notebook       # abre JupyterLab
+make notebook       # opens JupyterLab
 ```
 
-Ejecutar los notebooks en orden numérico:
+Run the notebooks in numerical order:
 
-1. **`00_eda.ipynb`** — exploración inicial y validación del dataset.
-2. **`01_feature_engineering.ipynb`** — construye las 5 familias de features (forma reciente, posición pre-jornada, Elo, valor de mercado, cuotas) y guarda `data/features/dataset.parquet`.
-3. **`02` – `07`** — un notebook por modelo: hiperparámetros, entrenamiento, métricas y persistencia.
-4. **`08_experimentos.ipynb`** — comparativa entre modelos + simulaciones Monte Carlo + análisis económico.
-
----
-
-## Datos
-
-| Fuente | Cobertura | Estado en el repo |
-|---|---|---|
-| **football-data.co.uk** | SP2 2010/11 – 2025/26 (16 temp., 7 337 partidos)
-| **Transfermarkt** — clasificaciones tras cada jornada | 16 temp. × 42 jornadas (672 CSV) 
-| **Transfermarkt** — plantillas con valor de mercado | 16 temp. × ~22 equipos × ~25 jugadores
-
-
-## Licencia
-
-Repositorio publicado con fines académicos en el contexto de la defensa del Trabajo Fin de Máster. Los datos de football-data.co.uk se utilizan bajo sus condiciones de uso público.
+1. **`00_eda.ipynb`** — initial exploration and dataset validation.
+2. **`01_feature_engineering.ipynb`** — builds the 5 feature families (recent form, pre-matchday standing, Elo, market value, odds) and saves `data/features/dataset.parquet`.
+3. **`02` – `07`** — one notebook per model: hyperparameters, training, metrics and persistence.
+4. **`08_experimentos.ipynb`** — model comparison + Monte Carlo simulations + economic analysis.
 
 ---
 
-## Autor
+## Data
+
+| Source | Coverage |
+|---|---|
+| **football-data.co.uk** | SP2 2010/11 – 2025/26 (16 seasons, 7,337 matches) |
+| **Transfermarkt** — standings after each matchday | 16 seasons × 42 matchdays (672 CSV files) |
+| **Transfermarkt** — squads with market value | 16 seasons × ~22 teams × ~25 players |
+
+## License
+
+Repository published for academic purposes as part of the Master's Thesis defense. Data from football-data.co.uk is used under its public terms of use.
+
+---
+
+## Author
 
 **Pedro Sarmiento**
-Trabajo Fin de Máster — Máster Universitario en Inteligencia Artificial
+Master's Thesis — MSc in Artificial Intelligence
 Universidad Internacional de La Rioja (UNIR), 2026
